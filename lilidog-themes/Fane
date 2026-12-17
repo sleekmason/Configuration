@@ -8,6 +8,9 @@ xfconf-query -c xsettings -p /Net/ThemeName -s "Fane"
 ## Change icon theme
 xfconf-query -c xsettings -p /Net/IconThemeName -s "Obsidian-Teal"
 
+## Set preference light/dark
+gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+
 ## Change openbox theme
 #sed -i "s/$(grep "<theme>" ~/.config/openbox/rc.xml -A 5 | grep "<name>"| awk -F"[><]" '{print $3}')/"Fanebox"/g" ~/.config/openbox/rc.xml
 xmlstarlet ed -L -N o="http://openbox.org/3.4/rc" -u '/o:openbox_config/o:theme/o:name' -v "Fanebox" ~/.config/openbox/rc.xml
@@ -26,7 +29,7 @@ jgmenu_run init --apply-obtheme >/dev/null 2>&1
 ## Change xfce4-terminal theme
 #xfce4-term-colors fane
 xfconf-query -c xfce4-terminal -p /color-background -s "#1d1d2b2b3333"
-xfconf-query -c xfce4-terminal -p /color-foreground -s "#c5c5d4d4dbdb"
+xfconf-query -c xfce4-terminal -p /color-foreground -s "#cacad9d9e0e0"
 xfconf-query -c xfce4-terminal -p /color-palette -s "rgb(0,0,0);rgb(209,82,77);rgb(0,150,95);rgb(190,149,45);rgb(100,187,209);rgb(179,93,159);rgb(54,155,158);rgb(158,170,176);rgb(149,166,173);rgb(255,95,95);rgb(71,207,133);rgb(226,215,115);rgb(120,213,235);rgb(239,115,219);rgb(84,209,209);rgb(224,231,233)"
 
 ## Change Rofi theme

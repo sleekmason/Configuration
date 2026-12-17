@@ -8,6 +8,9 @@ xfconf-query -c xsettings -p /Net/ThemeName -s "Lilidog-Earth"
 ## Change icon theme
 xfconf-query -c xsettings -p /Net/IconThemeName -s "Obsidian"
 
+## Set preference light/dark
+gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+
 ## Change openbox theme
 #sed -i "s/$(grep "<theme>" ~/.config/openbox/rc.xml -A 5 | grep "<name>"| awk -F"[><]" '{print $3}')/"Lilidog-Earthbox"/g" ~/.config/openbox/rc.xml
 xmlstarlet ed -L -N o="http://openbox.org/3.4/rc" -u '/o:openbox_config/o:theme/o:name' -v "Lilidog-Earthbox" ~/.config/openbox/rc.xml
@@ -26,7 +29,7 @@ jgmenu_run init --apply-obtheme >/dev/null 2>&1
 ## Change xfce4-terminal theme
 #xfce4-term-colors lilidog-earth
 xfconf-query -c xfce4-terminal -p /color-background -s "#2e2e2e2e2e2e"
-xfconf-query -c xfce4-terminal -p /color-foreground -s "#d9d9d9d9d9d9"
+xfconf-query -c xfce4-terminal -p /color-foreground -s "#e3e3e3e3e3e3"
 xfconf-query -c xfce4-terminal -p /color-palette -s "rgb(0,0,0);rgb(196,62,47);rgb(0,136,87);rgb(190,149,45);rgb(56,152,183);rgb(150,52,128);rgb(0,142,142);rgb(158,170,176);rgb(153,163,172);rgb(255,95,95);rgb(71,207,133);rgb(226,215,115);rgb(110,195,215);rgb(239,115,219);rgb(99,208,200);rgb(224,231,233)"
 
 ## Change Rofi theme
